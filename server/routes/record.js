@@ -6,11 +6,12 @@ import db from "../db/connection.js";
 // CONVERT id from String TYPE to ObjectId TYPE
 import { ObjectId } from "mongodb"; 
 
-/** --- ROUTES --- */
+/** --- START ROUTES --- */
+
 // CALL Express Router (REQUIRED)
 const router = express.Router(); 
 // CALL Loan Calculation Controller (REQUIRED)
-const { createLoanCalculation } = require("../controllers/LoanCalcController");
+const { createLoanCalculation, updateLoanCalculation } = require("../controllers/LoanCalcController");
 
 // GET ALL RECORD(S)
 router.get("/", async (req, res) => {
@@ -34,6 +35,9 @@ router.get("/:id", async (req, res) => {
 // CREATE NEW SINGLE RECORD
 router.post("/", createLoanCalculation);
 
+// UPDATE SINGLE RECORD by ID 
+router.patch("/:id", updateLoanCalculation);
+
 // DELETE SINGLE RECORD by ID 
 router.delete("/:id", async (req, res) => {
     try {
@@ -47,5 +51,7 @@ router.delete("/:id", async (req, res) => {
         res.status(500).send("DELETION ERROR!!");
     }
 })
+
+/** --- END ROUTES --- */
 
 export default router; 
